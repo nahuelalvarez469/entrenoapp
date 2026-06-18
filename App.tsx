@@ -1,20 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 
-export default function App() {
+import { AppProvider, useApp } from './src/contexto/AppContext';
+import AuthStack from './src/navegacion/AuthStack';
+import TabsPrincipal from './src/navegacion/TabsPrincipal';
+
+function AppContenido() {
+  const { usuarioActual } = useApp();
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      {usuarioActual ? <TabsPrincipal /> : <AuthStack />}
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <AppProvider>
+      <AppContenido />
+    </AppProvider>
+  );
+}
